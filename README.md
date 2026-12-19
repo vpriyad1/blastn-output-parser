@@ -1,20 +1,34 @@
-# bioinformatics-scripts
+# blastn-output-parser
 
-Python scripts written during the M.S. Bioinformatics program at Johns Hopkins
-University. Python 3, standard library only.
+Parse a BLASTN output file and report the query information and top alignments
+in a fixed format. Python 3, standard library only.
 
-| Script | Course | What it does |
-| --- | --- | --- |
-| `blastn_parser.py` | AS.410.634 Practical Computer Concepts | Parses a BLASTN output file for the query ID and length, then reports the accession, length and score of the first ten alignments in a fixed format. Values are pulled with regular expressions rather than fixed positions, so it runs on any BLASTN file with the same structure. |
-
-## Running
+The program reads the query sequence ID and query length from the header of a
+BLASTN report, then parses the significant alignments and reports the accession,
+length and score for the first ten hits:
 
 ```
-python3 blastn_parser.py     # expects example_blast.txt in the working directory
+Query ID: ActualQueryID
+Query Length: ActualQueryLength
+
+Alignment #1: Accession = ref|XM_005094338.1| (Length = 2377, Score = 1098)
 ```
 
-## Related repositories
+Every value is pulled with regular expressions rather than by counting lines or
+character positions, so the program runs against any BLASTN report with the same
+structure, not only the file it was written for. The accession is captured from
+between the first pair of pipe symbols; length and score are found by searching
+the lines following each `>` marker and stopping once both are located.
 
-- [gff3-feature-exporter](https://github.com/vpriyad1/gff3-feature-exporter) — extracts a feature's FASTA sequence from a GFF3 file by type and attribute
-- [digestsim](https://github.com/vpriyad1/digestsim) — in silico restriction digest planner over a 718-enzyme REBASE database
-- [glimmer3](https://github.com/vpriyad1/glimmer3) — benchmarking pipeline for the Glimmer3 gene predictor
+## Usage
+
+```
+python3 blastn_parser.py
+```
+
+Expects a BLASTN output file named `example_blast.txt` in the working directory.
+
+## Background
+
+Written for AS.410.634 Practical Computer Concepts for Bioinformatics in the
+M.S. Bioinformatics program at Johns Hopkins University.
